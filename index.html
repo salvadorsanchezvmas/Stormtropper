@@ -18,7 +18,7 @@
 			}
 			#greeting {
 				position: absolute;
-				top: max(4vh, 56px);
+				top: 4vh;
 				width: 100%;
 				text-align: center;
 				font-family: 'Orbitron', sans-serif;
@@ -62,12 +62,10 @@
 
 			import * as THREE from 'three';
 
-			import Stats from 'three/addons/libs/stats.module.js';
-
 			import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-			let container, stats, timer, controls;
+			let container, timer, controls;
 			let camera, scene, renderer, mixer;
 
 			init();
@@ -132,11 +130,6 @@
 
 				//
 
-				stats = new Stats();
-				container.appendChild( stats.dom );
-
-				//
-
 				window.addEventListener( 'resize', onWindowResize );
 
 			}
@@ -155,7 +148,6 @@
 				timer.update();
 
 				render();
-				stats.update();
 
 			}
 
